@@ -42,15 +42,15 @@ export function LoginForm({ mode }: { mode: "admin" | "staff" }) {
           <p className="mt-3 text-sm text-white/40">Secure access to the {mode === "admin" ? "management console" : "operations console"}.</p>
           {error && <p className="mt-6 rounded-lg border border-red-500/30 bg-red-500/[0.07] px-4 py-3 text-sm text-red-200">{error}</p>}
           <form onSubmit={submit} className="mt-8 space-y-5">
-            <div><label className="field-label">Email address</label><input type="email" className="field" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@zistea.in" required autoComplete="username" /></div>
+            <div><label className="field-label">Email or username</label><input type="text" className="field" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@zistea.in / empirestaff" required autoComplete="username" /></div>
             <div><label className="field-label">Password</label><input type="password" className="field" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required autoComplete="current-password" /></div>
             <button className="gold-button w-full" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
           </form>
           {process.env.NODE_ENV !== "production" && (
             <div className="mt-8 rounded-lg border border-white/[0.07] bg-black/30 p-4 text-[11px] leading-relaxed text-white/40">
               <p className="mb-2 uppercase tracking-wider text-gold/70">Local demo accounts</p>
-              <p>Owner: owner@zistea.in / Zistea@2026</p>
-              <p>Staff: staff@zistea.in / Staff@2026</p>
+              <p>Owner: owner@zistea.in / tieKa5YxKis8</p>
+              <p>Staff: empirestaff / empire@321</p>
             </div>
           )}
         </div>

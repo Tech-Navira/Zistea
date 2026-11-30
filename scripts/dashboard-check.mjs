@@ -37,5 +37,5 @@ async function check(path, email, password) {
   if (!hasBooking) console.log("   text:", data.text.slice(0, 400).replace(/\n/g, " | "));
 }
 await check("/admin", "owner@zistea.in", "Zistea@2026");
-await check("/staff", "staff@zistea.in", "Staff@2026");
+await check("/staff", "empirestaff", "empire@321");
 ws.close(); chrome.kill("SIGKILL");

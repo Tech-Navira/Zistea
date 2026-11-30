@@ -12,7 +12,7 @@ async function req(path, options = {}) {
 }
 for (const [email, password, portal] of [
   ["owner@zistea.in", "Zistea@2026", "owner"],
-  ["staff@zistea.in", "Staff@2026", "staff"],
+  ["empirestaff", "empire@321", "staff"],
 ]) {
   cookie = "";
   let r = await req("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });

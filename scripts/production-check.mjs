@@ -1,6 +1,6 @@
 const BASE = "https://zisteabooking.vercel.app";
 const OWNER = { email: "owner@zistea.in", password: "tieKa5YxKis8" };
-const STAFF = { email: "staff@zistea.in", password: "6bORWupb3LWJ" };
+const STAFF = { email: "empirestaff", password: "6bORWupb3LWJ" };
 let cookie = "";
 let failures = 0;
 const check = (cond, label, detail = "") => {

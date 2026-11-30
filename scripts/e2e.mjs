@@ -130,7 +130,7 @@ assert(r.json?.ok && r.json.data.basePrice === 300, "settings update", r.text.sl
 
 // Staff access control
 cookie = "";
-r = await request("/api/auth/login", { method: "POST", body: JSON.stringify({ email: "staff@zistea.in", password: "Staff@2026" }) });
+r = await request("/api/auth/login", { method: "POST", body: JSON.stringify({ email: "empirestaff", password: "empire@321" }) });
 assert(r.status === 200 && r.json?.data?.role === "staff", "staff login", r.text.slice(0, 140));
 const staffCookie = cookie;
 r = await request("/api/admin?view=stats");

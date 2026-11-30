@@ -254,19 +254,26 @@ function seed(db: DatabaseSync): void {
     }
   }
 
+  const ownerEmail = process.env.ZISTEA_OWNER_EMAIL ?? "owner@zistea.in";
+  const ownerPassword = process.env.ZISTEA_OWNER_PASSWORD ?? "Zistea@2026";
+  const staffEmail = process.env.ZISTEA_STAFF_EMAIL ?? "staff@zistea.in";
+  const staffPassword = process.env.ZISTEA_STAFF_PASSWORD ?? "Staff@2026";
+
   const adminCount = (db.prepare("SELECT COUNT(*) AS n FROM admins").get() as { n: number }).n;
   if (adminCount === 0) {
     const created = nowBusiness().toISOString();
-    const ownerEmail = process.env.ZISTEA_OWNER_EMAIL ?? "owner@zistea.in";
-    const ownerPassword = process.env.ZISTEA_OWNER_PASSWORD ?? "Zistea@2026";
-    const staffEmail = process.env.ZISTEA_STAFF_EMAIL ?? "staff@zistea.in";
-    const staffPassword = process.env.ZISTEA_STAFF_PASSWORD ?? "Staff@2026";
     db.prepare(
       "INSERT INTO admins (id,name,email,password_hash,role,is_active,created_at) VALUES (?,?,?,?,?,1,?)",
     ).run(newId("adm_"), "ZISTEA Owner", ownerEmail, hashPassword(ownerPassword), "owner", created);
     db.prepare(
       "INSERT INTO admins (id,name,email,password_hash,role,is_active,created_at) VALUES (?,?,?,?,?,1,?)",
     ).run(newId("adm_"), "ZISTEA Staff", staffEmail, hashPassword(staffPassword), "staff", created);
+  } else {
+    // Keep seeded credentials in sync with the environment on every cold start.
+    db.prepare("UPDATE admins SET email = ?, password_hash = ? WHERE role = 'owner'")
+      .run(ownerEmail, hashPassword(ownerPassword));
+    db.prepare("UPDATE admins SET email = ?, password_hash = ? WHERE role = 'staff'")
+      .run(staffEmail, hashPassword(staffPassword));
   }
 
   const settingCount = (db.prepare("SELECT COUNT(*) AS n FROM settings").get() as { n: number }).n;

@@ -1,6 +1,6 @@
 const cases = [
   { base: "https://adminzistea.vercel.app", email: "owner@zistea.in", password: "tieKa5YxKis8", role: "owner" },
-  { base: "https://staffzistea.vercel.app", email: "staff@zistea.in", password: "6bORWupb3LWJ", role: "staff" },
+  { base: "https://staffzistea.vercel.app", email: "empirestaff", password: "6bORWupb3LWJ", role: "staff" },
 ];
 let failures = 0;
 for (const c of cases) {

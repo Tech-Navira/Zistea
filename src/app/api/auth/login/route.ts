@@ -3,7 +3,7 @@ import { fail, ok, parseJson } from "@/lib/api";
 import { authenticate, setSessionCookie } from "@/lib/auth";
 import { logActivity } from "@/lib/auth";
 
-const schema = z.object({ email: z.string().email(), password: z.string().min(6) });
+const schema = z.object({ email: z.string().min(3).max(120), password: z.string().min(4) });
 
 export async function POST(request: Request) {
   try {
