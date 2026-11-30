@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+
 import Link from "next/link";
 import { ArrowLeft, LockKeyhole } from "lucide-react";
 
 export function LoginForm({ mode }: { mode: "admin" | "staff" }) {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -23,8 +22,9 @@ export function LoginForm({ mode }: { mode: "admin" | "staff" }) {
       const json = await response.json();
       if (!json.ok) throw new Error(json.error);
       if (mode === "admin" && json.data.role === "staff") throw new Error("Please use the Staff portal for this account.");
-      router.push(mode === "admin" ? "/admin" : "/staff");
-      router.refresh();
+      // Hard navigation keeps the short portal hostnames working: a client-side
+      // RSC fetch would be issued against the proxy host and can fail.
+      window.location.assign(mode === "admin" ? "/admin" : "/staff");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Login failed.");
     } finally { setBusy(false); }

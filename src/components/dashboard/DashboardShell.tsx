@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { LayoutDashboard, CalendarDays, ReceiptText, Users, Bell, ScrollText, Settings2, LogOut, Menu, X, Crown, HardHat, Table2, Wallet } from "lucide-react";
 import type { SessionUser } from "@/lib/types";
 
@@ -36,13 +36,11 @@ export function DashboardShell({
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
   const nav = mode === "admin" ? adminNav : staffNav;
 
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
-    router.push(mode === "admin" ? "/admin/login" : "/staff/login");
-    router.refresh();
+    window.location.assign(mode === "admin" ? "/admin/login" : "/staff/login");
   }
 
   return (
