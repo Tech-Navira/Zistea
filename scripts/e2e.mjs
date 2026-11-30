@@ -70,7 +70,7 @@ assert(r.json?.ok && r.json.data.payments[0].utr === "E2EUTR123456", "UTR submis
 
 // Owner login
 cookie = "";
-r = await request("/api/auth/login", { method: "POST", body: JSON.stringify({ email: "owner@zistea.in", password: "Zistea@2026" }) });
+r = await request("/api/auth/login", { method: "POST", body: JSON.stringify({ email: "owner@zistea.in", password: "tieKa5YxKis8" }) });
 assert(r.status === 200 && r.json?.data?.role === "owner", "owner login", r.text.slice(0, 140));
 const ownerCookie = cookie;
 

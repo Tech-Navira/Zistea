@@ -11,7 +11,7 @@ async function req(path, options = {}) {
   return { status: r.status, j };
 }
 for (const [email, password, portal] of [
-  ["owner@zistea.in", "Zistea@2026", "owner"],
+  ["owner@zistea.in", "tieKa5YxKis8", "owner"],
   ["empirestaff", "empire@321", "staff"],
 ]) {
   cookie = "";

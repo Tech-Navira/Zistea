@@ -36,6 +36,6 @@ async function check(path, email, password) {
   console.log(`${path} (${email}) -> ${data.url} :: ${hasBooking ? "BOOKING VISIBLE" : "no booking in first screen"}`);
   if (!hasBooking) console.log("   text:", data.text.slice(0, 400).replace(/\n/g, " | "));
 }
-await check("/admin", "owner@zistea.in", "Zistea@2026");
+await check("/admin", "owner@zistea.in", "tieKa5YxKis8");
 await check("/staff", "empirestaff", "empire@321");
 ws.close(); chrome.kill("SIGKILL");
