@@ -59,17 +59,30 @@ The SQLite database is created automatically at `data/zistea.db` with the branch
 
 ---
 
-## 3. The three access links (local)
+## 3. Access links
 
-| Surface | URL | Access |
-| --- | --- | --- |
-| 1. Customer website | **http://localhost:3000** | Public |
-| 1a. My Booking | **http://localhost:3000/my-booking** | Public (Booking ID + mobile) |
-| 1b. Reservation wizard | **http://localhost:3000/reserve** | Public |
-| 2. Admin dashboard | **http://localhost:3000/admin** | Owner/Admin sign-in at `/admin/login` |
-| 3. Staff / Operations | **http://localhost:3000/staff** | Staff sign-in at `/staff/login` |
+### Deployed (Vercel — verified)
 
-Health check: `http://localhost:3000/api/health` · Cron tick: `http://localhost:3000/api/cron`
+| Surface | URL |
+| --- | --- |
+| 1. Customer website + My Booking | **https://zisteabooking.vercel.app** |
+| 2. Admin sign-in | **https://adminzistea.vercel.app** |
+| 3. Staff sign-in | **https://staffzistea.vercel.app** |
+
+Production credentials are set as Vercel environment variables (`ZISTEA_OWNER_EMAIL` / `ZISTEA_OWNER_PASSWORD`, `ZISTEA_STAFF_EMAIL` / `ZISTEA_STAFF_PASSWORD`). They are not in this repository.
+
+> **Demo-storage caveat:** the Vercel deployment uses SQLite at `/tmp`, which is ephemeral. Bookings work and are visible immediately, but data can disappear when a serverless instance restarts. Before real production use, connect a persistent hosted database (Neon/Postgres, Turso, or Firestore — see `docs/FIREBASE_MIGRATION.md`). Vercel Hobby also limits cron to daily; time-based jobs currently self-tick on API requests.
+
+### Local
+
+| Surface | URL |
+| --- | --- |
+| Customer | http://localhost:3000 |
+| My Booking | http://localhost:3000/my-booking |
+| Admin | http://localhost:3000/admin |
+| Staff | http://localhost:3000/staff |
+
+Health check: `/api/health` · Manual scheduler tick: `/api/cron`
 
 ---
 
