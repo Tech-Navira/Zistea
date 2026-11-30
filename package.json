@@ -2,6 +2,9 @@
   "name": "zistea-reservation-ecosystem",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22.5.0"
+  },
   "description": "ZISTEA — Premium Cinematic Table Reservation Ecosystem",
   "scripts": {
     "dev": "next dev -p 3000",
