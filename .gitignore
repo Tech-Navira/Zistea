@@ -11,3 +11,6 @@ data/*.db-*
 .vscode/
 tsconfig.tsbuildinfo
 .vercel/
+
+.vercel
+.env*
