@@ -67,7 +67,7 @@ export function Hero() {
           className="mb-6 flex items-center gap-4"
         >
           <span className="h-px w-10 bg-gold/60" />
-          <span className="text-[10px] uppercase tracking-luxe text-gold sm:text-xs">Café &amp; Restaurant · Kanpur</span>
+          <span className="text-[15px] uppercase tracking-luxe text-gold sm:text-xs">Café &amp; Restaurant · Kanpur</span>
           <span className="h-px w-10 bg-gold/60" />
         </motion.div>
 
@@ -75,7 +75,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 40, filter: "blur(12px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ duration: 1.6, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display text-[clamp(4.5rem,17vw,15rem)] font-light leading-[0.82] tracking-[0.08em] text-[#f7f1e2] drop-shadow-[0_6px_40px_rgba(0,0,0,0.8)]"
+          className="font-display text-[clamp(4.5rem,17vw,15rem)] font-light leading-[0.82] tracking-[0.08em] text-pearl drop-shadow-[0_6px_40px_rgba(0,0,0,0.8)]"
         >
           ZISTEA
         </motion.h1>
@@ -100,7 +100,7 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.4, delay: 1.75 }}
-          className="mt-7 max-w-md text-sm leading-relaxed text-white/55 sm:text-base"
+          className="mt-7 max-w-md text-[15px] leading-relaxed text-white/55 sm:text-base"
         >
           An immersive dining sanctuary in the heart of Kakadev — where every detail is composed,
           and every moment lingers.

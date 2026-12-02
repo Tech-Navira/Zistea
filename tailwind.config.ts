@@ -9,11 +9,15 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#080808",
-        "ink-2": "#111111",
-        gold: "#D4AF37",
-        "gold-soft": "#E6C25C",
-        pearl: "#F5F5F5",
+        ink: "#10120F",
+        "ink-2": "#171A16",
+        gold: "#B89A67",
+        "gold-soft": "#CDB183",
+        pearl: "#E9E2D5",
+        forest: "#242C24",
+        muted: "#86857E",
+        "warm-ink": "#161915",
+        "warm-ink-2": "#1b1f1a",
       },
       fontFamily: {
         display: ["var(--font-display)", "Georgia", "serif"],
@@ -30,6 +34,10 @@ const config: Config = {
           "0%": { transform: "translateX(-120%)" },
           "100%": { transform: "translateX(220%)" },
         },
+        heroZoom: {
+          from: { transform: "scale(1.05)" },
+          to: { transform: "scale(1)" },
+        },
         float: {
           "0%,100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" },
@@ -43,6 +51,7 @@ const config: Config = {
         shimmer: "shimmer 3.5s ease-in-out infinite",
         float: "float 6s ease-in-out infinite",
         fadeUp: "fadeUp 0.8s ease-out both",
+        "hero-zoom": "heroZoom 16s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
     },
   },

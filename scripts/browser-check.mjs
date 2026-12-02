@@ -91,17 +91,22 @@ async function check(path, { mobile = false, expectCanvas = false } = {}) {
 }
 
 await check("/");
-// Verify the scroll film actually swaps its chapter beats.
+// Verify the editorial sections render after the redesign.
 async function js(expression) {
   const result = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
   return result.result?.value;
 }
-await js("window.scrollTo(0, document.body.scrollHeight * 0.45)");
+await js("document.querySelector('#pricing')?.scrollIntoView({ block: 'start' })");
 await new Promise((r) => setTimeout(r, 1800));
-const midChapter = await js(`[...document.querySelectorAll('h1')].filter(h => getComputedStyle(h.parentElement).opacity === '1').map(h => h.innerText.replace(/\\n/g,' '))[0] ?? ''`);
+const pricingCheck = await js(`JSON.stringify({
+  heading: document.querySelector('#pricing h2')?.innerText ?? '',
+  rows: [...document.querySelectorAll('#pricing span')].map(s => s.innerText).filter(t => t.startsWith('₹'))
+})`);
+const pricingInfo = JSON.parse(pricingCheck ?? "{}");
+const pricingOk = Boolean(pricingInfo.heading) && ["₹300", "₹450", "₹600", "₹750"].every((p) => pricingInfo.rows.includes(p));
+console.log(`${pricingOk ? "PASS" : "FAIL"} pricing section :: "${(pricingInfo.heading ?? "").replace(/\n/g, " ")}" rows=${(pricingInfo.rows ?? []).join(",")}`);
+if (!pricingOk) failures += 1;
 await js("window.scrollTo(0, 0)");
-console.log(`${midChapter && !midChapter.includes('Beyond Time') ? "PASS" : "FAIL"} scroll film chapter swap :: "${midChapter.slice(0, 60)}"`);
-if (!midChapter || midChapter.includes("Beyond Time")) failures += 1;
 
 await check("/", { mobile: true });
 await check("/reserve", { mobile: true });

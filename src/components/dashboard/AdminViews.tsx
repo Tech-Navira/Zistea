@@ -102,26 +102,26 @@ export function Overview() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {cards.map((card) => (
           <div key={card.label} className="dash-card">
-            <p className="text-[10px] uppercase tracking-[0.16em] text-white/40">{card.label}</p>
-            <p className="mt-3 font-display text-4xl text-[#f7f1e2]">{card.value}</p>
-            <p className="mt-2 text-[11px] text-white/30">{card.sub}</p>
+            <p className="text-[15px] uppercase tracking-[0.16em] text-white/40">{card.label}</p>
+            <p className="mt-3 font-display text-4xl text-pearl">{card.value}</p>
+            <p className="mt-2 text-[15px] text-white/30">{card.sub}</p>
           </div>
         ))}
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
         <div className="dash-card">
-          <h2 className="font-display text-2xl text-[#f7f1e2]">Today&apos;s reservations</h2>
+          <h2 className="font-display text-2xl text-pearl">Today&apos;s reservations</h2>
           <p className="mt-1 text-xs text-white/35">{formatDisplayDate(today)} · {todays.length} bookings</p>
           <BookingTable bookings={todays.slice(0, 12)} refresh={() => { bookings.refresh(); stats.refresh(); }} />
         </div>
         <div className="space-y-6">
           <div className="dash-card">
-            <h2 className="font-display text-2xl text-[#f7f1e2]">Revenue · 7 days</h2>
+            <h2 className="font-display text-2xl text-pearl">Revenue · 7 days</h2>
             <div className="mt-6 space-y-3">
               {(summary.data?.revenueByDay ?? []).slice().reverse().map((row) => (
                 <div key={row.day}>
-                  <div className="flex justify-between text-[11px] text-white/45"><span>{row.day.slice(5)}</span><span className="text-gold">₹{row.total}</span></div>
+                  <div className="flex justify-between text-[15px] text-white/45"><span>{row.day.slice(5)}</span><span className="text-gold">₹{row.total}</span></div>
                   <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
                     <div className="h-full rounded-full bg-gradient-to-r from-gold/60 to-gold" style={{ width: `${(row.total / maxRevenue) * 100}%` }} />
                   </div>
@@ -131,14 +131,14 @@ export function Overview() {
             </div>
           </div>
           <div className="dash-card">
-            <h2 className="font-display text-2xl text-[#f7f1e2]">Needs attention</h2>
+            <h2 className="font-display text-2xl text-pearl">Needs attention</h2>
             {pending.length === 0 ? <p className="mt-4 text-sm text-white/35">No pending payments. All clear.</p> : (
               <div className="mt-4 space-y-3">
                 {pending.slice(0, 5).map((booking) => (
                   <div key={booking.id} className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.07] p-3">
                     <div className="min-w-0">
                       <p className="truncate text-xs text-white/75">{booking.booking_ref} · {booking.customer_name}</p>
-                      <p className="text-[10px] text-white/35">{formatINR(booking.advance_amount)} · {booking.table_label}</p>
+                      <p className="text-[15px] text-white/35">{formatINR(booking.advance_amount)} · {booking.table_label}</p>
                     </div>
                     <StatusBadge status={booking.status} />
                   </div>
@@ -170,7 +170,7 @@ export function BookingTable({ bookings, refresh }: { bookings: PublicReservatio
       {message && <p className="mt-4 rounded-lg border border-red-500/30 bg-red-500/[0.06] px-3 py-2 text-xs text-red-200">{message}</p>}
       <div className="mt-5 overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-xs">
-          <thead className="border-b border-white/[0.08] text-[10px] uppercase tracking-[0.14em] text-white/35">
+          <thead className="border-b border-white/[0.08] text-[15px] uppercase tracking-[0.14em] text-white/35">
             <tr><th className="pb-3">Booking</th><th className="pb-3">Guest</th><th className="pb-3">Date / Time</th><th className="pb-3">Table</th><th className="pb-3">Amount</th><th className="pb-3">Status</th><th className="pb-3" /></tr>
           </thead>
           <tbody className="divide-y divide-white/[0.05]">
@@ -182,7 +182,7 @@ export function BookingTable({ bookings, refresh }: { bookings: PublicReservatio
                 <td className="py-3">{booking.table_label}</td>
                 <td className="py-3 text-gold">{formatINR(booking.advance_amount)}</td>
                 <td className="py-3"><StatusBadge status={booking.status} /></td>
-                <td className="py-3 text-right"><button onClick={() => setSelected(booking)} className="rounded-md border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-wider text-white/50 hover:border-gold/40 hover:text-gold">Manage</button></td>
+                <td className="py-3 text-right"><button onClick={() => setSelected(booking)} className="rounded-md border border-white/10 px-2.5 py-1 text-[15px] uppercase tracking-wider text-white/50 hover:border-gold/40 hover:text-gold">Manage</button></td>
               </tr>
             ))}
             {bookings.length === 0 && <tr><td colSpan={7} className="py-10 text-center text-white/30">No reservations found.</td></tr>}
@@ -195,7 +195,7 @@ export function BookingTable({ bookings, refresh }: { bookings: PublicReservatio
           <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/10 bg-[#0e0e0e] p-6" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-white/35">Manage reservation</p>
+                <p className="text-[15px] uppercase tracking-[0.2em] text-white/35">Manage reservation</p>
                 <h3 className="mt-1 font-display text-3xl text-gold">{selected.booking_ref}</h3>
               </div>
               <button onClick={() => setSelected(null)} className="text-white/40 hover:text-white"><X size={18} /></button>
@@ -212,12 +212,12 @@ export function BookingTable({ bookings, refresh }: { bookings: PublicReservatio
               {selected.occasion && <Info label="Occasion" value={selected.occasion} />}
               {selected.special_request && <Info label="Request" value={selected.special_request} />}
             </div>
-            {selected.internal_notes && <p className="mt-4 rounded-lg bg-white/[0.03] p-3 text-[11px] text-white/45">Notes: {selected.internal_notes}</p>}
+            {selected.internal_notes && <p className="mt-4 rounded-lg bg-white/[0.03] p-3 text-[15px] text-white/45">Notes: {selected.internal_notes}</p>}
 
             <p className="field-label mt-6">Update status</p>
             <div className="mt-2 flex flex-wrap gap-2">
               {(["arrived", "occupied", "completed", "no_show"] as const).map((status) => (
-                <button key={status} disabled={busy || selected.status === status} onClick={() => act(() => patchReservation(selected.id, { action: "status", status }))} className="dash-input w-auto px-3 py-1.5 text-[10px] uppercase tracking-wider hover:border-gold/50 disabled:opacity-30">
+                <button key={status} disabled={busy || selected.status === status} onClick={() => act(() => patchReservation(selected.id, { action: "status", status }))} className="dash-input w-auto px-3 py-1.5 text-[15px] uppercase tracking-wider hover:border-gold/50 disabled:opacity-30">
                   {status.replace("_", " ")}
                 </button>
               ))}
@@ -232,10 +232,10 @@ export function BookingTable({ bookings, refresh }: { bookings: PublicReservatio
             </form>
 
             <div className="mt-6 flex flex-wrap gap-3 border-t border-white/[0.07] pt-5">
-              <button disabled={busy} onClick={() => act(async () => { const r = await fetch("/api/notifications", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reservationId: selected.id }) }); if (!r.ok) throw new Error("Could not schedule reminder"); })} className="ghost-button !px-4 !py-2 !text-[10px]">
+              <button disabled={busy} onClick={() => act(async () => { const r = await fetch("/api/notifications", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reservationId: selected.id }) }); if (!r.ok) throw new Error("Could not schedule reminder"); })} className="ghost-button !px-4 !py-2 !text-[15px]">
                 <Bell size={12} /> Remind
               </button>
-              <button disabled={busy || ["cancelled", "no_show", "completed"].includes(selected.status)} onClick={() => act(() => patchReservation(selected.id, { action: "cancel", reason: "Cancelled by staff" }))} className="ghost-button !px-4 !py-2 !text-[10px] hover:!border-red-400/50 hover:!text-red-300">
+              <button disabled={busy || ["cancelled", "no_show", "completed"].includes(selected.status)} onClick={() => act(() => patchReservation(selected.id, { action: "cancel", reason: "Cancelled by staff" }))} className="ghost-button !px-4 !py-2 !text-[15px] hover:!border-red-400/50 hover:!text-red-300">
                 <X size={12} /> Cancel
               </button>
             </div>
@@ -255,14 +255,14 @@ function ExtendControl({ reservation, busy, onExtend }: { reservation: PublicRes
         <button onClick={() => setExtra(Math.max(15, extra - 15))} className="dash-input w-auto p-2"><Minus size={13} /></button>
         <span className="w-20 text-center text-sm text-white/80">{extra} min</span>
         <button onClick={() => setExtra(Math.min(240, extra + 15))} className="dash-input w-auto p-2"><Plus size={13} /></button>
-        <button disabled={busy} onClick={() => onExtend(extra)} className="ml-auto rounded-lg border border-gold/40 px-4 py-2 text-[10px] uppercase tracking-wider text-gold hover:bg-gold/10">Apply</button>
+        <button disabled={busy} onClick={() => onExtend(extra)} className="ml-auto rounded-lg border border-gold/40 px-4 py-2 text-[15px] uppercase tracking-wider text-gold hover:bg-gold/10">Apply</button>
       </div>
     </div>
   );
 }
 
 function Info({ label, value }: { label: string; value: string }) {
-  return <div><p className="text-[9px] uppercase tracking-wider text-white/30">{label}</p><p className="mt-1 capitalize text-white/75">{value}</p></div>;
+  return <div><p className="text-[13px] uppercase tracking-wider text-white/30">{label}</p><p className="mt-1 capitalize text-white/75">{value}</p></div>;
 }
 
 export function BookingsView() {
@@ -288,7 +288,7 @@ export function BookingsView() {
           {["all", "pending_payment", "confirmed", "arrived", "occupied", "completed", "cancelled", "no_show"].map((s) => <option key={s} value={s}>{s.replace("_", " ")}</option>)}
         </select>
         <input type="date" className="dash-input w-auto" value={date === "all" ? "" : date} onChange={(e) => setDate(e.target.value || "all")} />
-        <button onClick={() => setCreating(true)} className="gold-button !px-5 !py-2.5 !text-[10px]"><Plus size={13} /> Instant booking</button>
+        <button onClick={() => setCreating(true)} className="gold-button !px-5 !py-2.5 !text-[15px]"><Plus size={13} /> Instant booking</button>
       </div>
       <div className="dash-card">
         {loading ? <Loading /> : error ? <p className="text-sm text-red-300">{error}</p> : <BookingTable bookings={filtered} refresh={refresh} />}
@@ -315,7 +315,7 @@ export function InstantBooking({ onClose, onCreated }: { onClose: () => void; on
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onClick={onClose}>
       <form onSubmit={submit} className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#0e0e0e] p-6" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between"><h2 className="font-display text-3xl text-[#f7f1e2]">Instant booking</h2><button type="button" onClick={onClose} className="text-white/40"><X size={18} /></button></div>
+        <div className="flex items-center justify-between"><h2 className="font-display text-3xl text-pearl">Instant booking</h2><button type="button" onClick={onClose} className="text-white/40"><X size={18} /></button></div>
         <p className="mt-2 text-xs text-white/40">Staff bookings bypass the online cutoff and are confirmed immediately.</p>
         {error && <p className="mt-4 rounded-lg border border-red-500/30 bg-red-500/[0.06] px-3 py-2 text-xs text-red-200">{error}</p>}
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -340,10 +340,10 @@ export function CalendarView() {
   const tableIds = [1, 2, 3, 4, 5];
   return (
     <div className="dash-card overflow-x-auto">
-      <h2 className="font-display text-2xl text-[#f7f1e2]">7-day table calendar</h2>
+      <h2 className="font-display text-2xl text-pearl">7-day table calendar</h2>
       {loading ? <Loading /> : (
         <table className="mt-6 w-full min-w-[900px] border-collapse text-xs">
-          <thead><tr><th className="w-28 p-2 text-left text-[10px] uppercase text-white/35">Table</th>{days.map((d) => <th key={d} className="p-2 text-left text-[10px] uppercase text-white/35">{formatDisplayDate(d)}</th>)}</tr></thead>
+          <thead><tr><th className="w-28 p-2 text-left text-[15px] uppercase text-white/35">Table</th>{days.map((d) => <th key={d} className="p-2 text-left text-[15px] uppercase text-white/35">{formatDisplayDate(d)}</th>)}</tr></thead>
           <tbody>
             {tableIds.map((n) => (
               <tr key={n} className="border-t border-white/[0.06]">
@@ -354,8 +354,8 @@ export function CalendarView() {
                     <td key={d} className="p-2 align-top">
                       {bookings.length === 0 ? <span className="text-white/20">—</span> : bookings.map((b) => (
                         <div key={b.id} className="mb-1 rounded border border-gold/20 bg-gold/[0.05] p-1.5">
-                          <p className="font-mono text-[10px] text-gold">{b.booking_ref}</p>
-                          <p className="text-[10px] text-white/55">{formatDisplayTime(b.arrival_time)} · {b.customer_name}</p>
+                          <p className="font-mono text-[15px] text-gold">{b.booking_ref}</p>
+                          <p className="text-[15px] text-white/55">{formatDisplayTime(b.arrival_time)} · {b.customer_name}</p>
                         </div>
                       ))}
                     </td>
@@ -366,7 +366,7 @@ export function CalendarView() {
           </tbody>
         </table>
       )}
-      <button onClick={refresh} className="mt-4 text-[10px] uppercase tracking-wider text-white/35 hover:text-gold">Refresh</button>
+      <button onClick={refresh} className="mt-4 text-[15px] uppercase tracking-wider text-white/35 hover:text-gold">Refresh</button>
     </div>
   );
 }
@@ -380,11 +380,11 @@ export function TablesView() {
         const bookings = (data ?? []).filter((b) => b.date === today && b.table_id === `table-${n}` && !["cancelled", "no_show"].includes(b.status)).sort((a, b) => a.arrival_time.localeCompare(b.arrival_time));
         return (
           <div key={n} className="dash-card">
-            <div className="flex items-center justify-between"><h3 className="font-display text-2xl text-[#f7f1e2]">Table {n}</h3><StatusBadge status={bookings.some((b) => b.status === "occupied") ? "occupied" : bookings.length ? "confirmed" : "available"} /></div>
-            <p className="mt-1 text-[11px] text-white/35">{bookings.length} booking{bookings.length === 1 ? "" : "s"} today</p>
+            <div className="flex items-center justify-between"><h3 className="font-display text-2xl text-pearl">Table {n}</h3><StatusBadge status={bookings.some((b) => b.status === "occupied") ? "occupied" : bookings.length ? "confirmed" : "available"} /></div>
+            <p className="mt-1 text-[15px] text-white/35">{bookings.length} booking{bookings.length === 1 ? "" : "s"} today</p>
             <div className="mt-5 space-y-3">
               {bookings.length === 0 && <p className="text-xs text-white/25">No reservations today.</p>}
-              {bookings.map((b) => <div key={b.id} className="rounded-lg border border-white/[0.07] p-3"><p className="font-mono text-[10px] text-gold">{b.booking_ref}</p><p className="mt-1 text-xs text-white/60">{formatDisplayTime(b.arrival_time)} – {formatDisplayTime(b.exit_time)}</p><p className="mt-1 text-[10px] text-white/35">{b.customer_name}</p></div>)}
+              {bookings.map((b) => <div key={b.id} className="rounded-lg border border-white/[0.07] p-3"><p className="font-mono text-[15px] text-gold">{b.booking_ref}</p><p className="mt-1 text-xs text-white/60">{formatDisplayTime(b.arrival_time)} – {formatDisplayTime(b.exit_time)}</p><p className="mt-1 text-[15px] text-white/35">{b.customer_name}</p></div>)}
             </div>
           </div>
         );

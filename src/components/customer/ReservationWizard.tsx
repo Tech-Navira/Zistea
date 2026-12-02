@@ -164,8 +164,8 @@ export function ReservationWizard() {
       <div className="mx-auto max-w-5xl">
         <div className="text-center">
           <p className="eyebrow">Reservations</p>
-          <h1 className="display-title mt-5 text-[#f7f1e2]">Reserve your <span className="gold-text italic">evening.</span></h1>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-white/45">
+          <h1 className="display-title mt-5 text-pearl">Reserve your <span className="gold-text italic">evening.</span></h1>
+          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-white/45">
             Five tables. One unforgettable experience. Every reservation is thoughtfully arranged for two.
           </p>
         </div>
@@ -177,11 +177,11 @@ export function ReservationWizard() {
               key={label}
               onClick={() => index < step && setStep(index)}
               disabled={index > step}
-              className={`flex shrink-0 items-center gap-2 text-[9px] uppercase tracking-[0.16em] sm:text-[10px] ${
+              className={`flex shrink-0 items-center gap-2 text-[13px] uppercase tracking-[0.16em] sm:text-[15px] ${
                 index === step ? "text-gold" : index < step ? "text-white/55" : "text-white/20"
               }`}
             >
-              <span className={`flex h-7 w-7 items-center justify-center rounded-full border text-[10px] ${
+              <span className={`flex h-7 w-7 items-center justify-center rounded-full border text-[15px] ${
                 index === step ? "border-gold bg-gold text-ink" : index < step ? "border-gold/50 text-gold" : "border-white/15"
               }`}>
                 {index < step ? <Check size={12} /> : index + 1}
@@ -206,9 +206,9 @@ export function ReservationWizard() {
                   <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
                     {dates.map((d) => (
                       <button key={d} onClick={() => { setDate(d); setTime(""); }} className={`rounded-xl border px-2 py-4 text-center transition ${date === d ? "border-gold bg-gold/10 text-gold" : "border-white/10 text-white/55 hover:border-gold/40"}`}>
-                        <span className="block text-[9px] uppercase tracking-widest opacity-60">{formatDisplayDate(d).split(" ")[0]}</span>
+                        <span className="block text-[13px] uppercase tracking-widest opacity-60">{formatDisplayDate(d).split(" ")[0]}</span>
                         <span className="mt-1 block font-display text-2xl">{d.slice(-2)}</span>
-                        <span className="block text-[9px] uppercase opacity-60">{formatDisplayDate(d).split(" ")[1]}</span>
+                        <span className="block text-[13px] uppercase opacity-60">{formatDisplayDate(d).split(" ")[1]}</span>
                       </button>
                     ))}
                   </div>
@@ -253,11 +253,11 @@ export function ReservationWizard() {
               <div className="mt-8 rounded-xl border border-white/[0.08] bg-black/25 p-5">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-white/40">Your slot</p>
+                    <p className="text-[15px] uppercase tracking-[0.18em] text-white/40">Your slot</p>
                     <p className="mt-1 text-sm text-white/80">{formatDisplayDate(date)} · {formatDisplayTime(time)} → {availability ? formatDisplayTime(availability.exitTime) : "—"}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-[10px] uppercase tracking-[0.18em] text-white/40">Advance</p>
+                    <p className="text-[15px] uppercase tracking-[0.18em] text-white/40">Advance</p>
                     <p className="font-display text-3xl text-gold">₹{availability?.price ?? 0}</p>
                   </div>
                 </div>
@@ -283,7 +283,7 @@ export function ReservationWizard() {
                         >
                           {tableId === table.tableId && <Check size={13} className="absolute right-2 top-2" />}
                           <span className="font-display text-xl">{table.label}</span>
-                          <span className="mt-2 block text-[9px] uppercase tracking-wider opacity-60">{table.available ? "Available" : "Reserved"}</span>
+                          <span className="mt-2 block text-[13px] uppercase tracking-wider opacity-60">{table.available ? "Available" : "Reserved"}</span>
                         </button>
                       ))}
                     </div>
@@ -340,7 +340,7 @@ export function ReservationWizard() {
               <div className="mt-9 grid gap-8 lg:grid-cols-[1fr_1fr]">
                 <div className="space-y-5">
                   <div className="rounded-xl border border-white/[0.08] bg-black/25 p-5">
-                    <h3 className="text-[10px] uppercase tracking-[0.2em] text-gold">Reservation summary</h3>
+                    <h3 className="text-[15px] uppercase tracking-[0.2em] text-gold">Reservation summary</h3>
                     <dl className="mt-4 space-y-3 text-sm">
                       <Row label="Date" value={formatDisplayDate(date)} />
                       <Row label="Arrival" value={formatDisplayTime(time)} />
@@ -354,7 +354,7 @@ export function ReservationWizard() {
                   </div>
 
                   <div className="rounded-xl border border-gold/25 bg-gold/[0.04] p-5">
-                    <h3 className="text-[10px] uppercase tracking-[0.2em] text-gold">Price breakdown</h3>
+                    <h3 className="text-[15px] uppercase tracking-[0.2em] text-gold">Price breakdown</h3>
                     <dl className="mt-4 space-y-3 text-sm">
                       <Row label="Base (90 min)" value={`₹${settings?.basePrice ?? 300}`} />
                       <Row label={`Additional blocks × ₹${settings?.incrementPrice ?? 150}`} value={`₹${availability ? availability.price - (settings?.basePrice ?? 300) : 0}`} />
@@ -365,7 +365,7 @@ export function ReservationWizard() {
                     </dl>
                   </div>
 
-                  <div className="rounded-xl border border-white/[0.08] p-5 text-xs leading-relaxed text-white/40">
+                  <div className="rounded-xl border border-white/[0.08] p-5 text-[15px] leading-relaxed text-white/40">
                     <ShieldCheck size={16} className="mb-2 text-gold/70" />
                     Payment is verified by our team against your UTR. A booking is confirmed only after verification — this protects both you and the restaurant.
                   </div>
@@ -374,15 +374,15 @@ export function ReservationWizard() {
                 <div className="rounded-xl border border-white/[0.08] bg-black/30 p-6 text-center">
                   {!booking ? (
                     <>
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-gold">Pay by UPI</p>
-                      <p className="mt-3 font-display text-2xl text-[#f7f1e2]">Scan or open your UPI app</p>
+                      <p className="text-[15px] uppercase tracking-[0.2em] text-gold">Pay by UPI</p>
+                      <p className="mt-3 font-display text-2xl text-pearl">Scan or open your UPI app</p>
                       <div className="mx-auto mt-6 max-w-[260px] rounded-xl bg-white p-4">
                         {previewUpi ? (
                           <Image src={previewUpi.qrDataUrl} alt="UPI payment QR preview" width={260} height={260} unoptimized className="h-auto w-full" />
                         ) : (
                           <div className="aspect-square w-full animate-pulse bg-[repeating-linear-gradient(45deg,#eee,#eee_8px,#ddd_8px,#ddd_16px)]" />
                         )}
-                        <p className="mt-3 text-[10px] text-ink/50">{previewUpi ? "Preview QR · exact amount" : "Generating your QR…"}</p>
+                        <p className="mt-3 text-[15px] text-ink/50">{previewUpi ? "Preview QR · exact amount" : "Generating your QR…"}</p>
                       </div>
                       <p className="mt-6 text-sm text-white/50">UPI ID <span className="text-gold">{previewUpi?.upiId ?? settings?.upiId}</span></p>
                       <button onClick={submitBooking} disabled={loading} className="gold-button mt-8 w-full">
@@ -391,7 +391,7 @@ export function ReservationWizard() {
                     </>
                   ) : (
                     <>
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-gold">Advance · ₹{upi?.amount}</p>
+                      <p className="text-[15px] uppercase tracking-[0.2em] text-gold">Advance · ₹{upi?.amount}</p>
                       <div className="mx-auto mt-5 w-full max-w-[240px] overflow-hidden rounded-xl bg-white p-3">
                         {upi && <Image src={upi.qrDataUrl} alt="UPI payment QR code" width={240} height={240} unoptimized className="h-auto w-full" />}
                       </div>
@@ -414,7 +414,7 @@ export function ReservationWizard() {
                           <MessageCircle size={13} /> Need help? Message us
                         </a>
                       </div>
-                      <button onClick={() => setStep(4)} className="mt-5 text-[11px] uppercase tracking-[0.16em] text-white/40 hover:text-gold">
+                      <button onClick={() => setStep(4)} className="mt-5 text-[15px] uppercase tracking-[0.16em] text-white/40 hover:text-gold">
                         View confirmation →
                       </button>
                     </>
@@ -437,7 +437,7 @@ export function ReservationWizard() {
               </motion.div>
               <StepHeading number="05" title="Your table is yours" subtitle="Keep your Booking ID safe. You can retrieve your reservation any time from My Booking." />
               <div className="mx-auto mt-8 max-w-xl rounded-xl border border-gold/25 bg-gold/[0.04] p-8 text-left">
-                <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">Booking ID</p>
+                <p className="text-[15px] uppercase tracking-[0.2em] text-white/40">Booking ID</p>
                 <p className="mt-1 font-display text-4xl tracking-[0.1em] text-gold">{booking.booking_ref}</p>
                 <div className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
                   <Row label="Guest" value={booking.customer_name} />
@@ -447,7 +447,7 @@ export function ReservationWizard() {
                   <Row label="Advance" value={formatINR(booking.advance_amount)} />
                   <Row label="Payment" value={booking.payment_status.replace("_", " ")} />
                 </div>
-                <p className="mt-6 text-xs leading-relaxed text-white/40">
+                <p className="mt-6 text-[15px] leading-relaxed text-white/40">
                   Status: <span className="text-gold">{booking.status.replace("_", " ")}</span>. WhatsApp confirmation is <span className="text-gold">scheduled</span> in this demo environment.
                 </p>
               </div>
@@ -466,9 +466,9 @@ export function ReservationWizard() {
 function StepHeading({ number, title, subtitle }: { number: string; title: string; subtitle: string }) {
   return (
     <div>
-      <p className="text-[10px] uppercase tracking-[0.22em] text-gold">Step {number} / 05</p>
-      <h2 className="mt-3 font-display text-3xl text-[#f7f1e2] sm:text-4xl">{title}</h2>
-      <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/45">{subtitle}</p>
+      <p className="text-[15px] uppercase tracking-[0.22em] text-gold">Step {number} / 05</p>
+      <h2 className="mt-3 font-display text-3xl text-pearl sm:text-4xl">{title}</h2>
+      <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/45">{subtitle}</p>
     </div>
   );
 }

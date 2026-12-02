@@ -46,7 +46,7 @@ function StaffOverview() {
       </div>
 
       <div className="dash-card">
-        <h2 className="font-display text-2xl text-[#f7f1e2]">Today&apos;s arrivals</h2>
+        <h2 className="font-display text-2xl text-pearl">Today&apos;s arrivals</h2>
         <p className="mt-1 text-xs text-white/35">{formatDisplayDate(today)} · {todays.length} reservations</p>
         {bookings.loading ? <Loading /> : (
           <div className="mt-5 space-y-3">
@@ -55,12 +55,12 @@ function StaffOverview() {
                 <div className="min-w-[130px] flex-1">
                   <p className="font-mono text-xs text-gold">{booking.booking_ref}</p>
                   <p className="mt-1 text-sm text-white/80">{booking.customer_name} · {booking.table_label}</p>
-                  <p className="text-[11px] text-white/35">{formatDisplayTime(booking.arrival_time)} – {formatDisplayTime(booking.exit_time)} · {formatINR(booking.advance_amount)}</p>
+                  <p className="text-[15px] text-white/35">{formatDisplayTime(booking.arrival_time)} – {formatDisplayTime(booking.exit_time)} · {formatINR(booking.advance_amount)}</p>
                 </div>
                 <StatusBadge status={booking.status} />
                 <div className="flex flex-wrap gap-2">
                   {(["arrived", "occupied", "completed"] as const).map((status) => (
-                    <button key={status} disabled={booking.status === status || ["cancelled", "no_show"].includes(booking.status)} onClick={() => quickStatus(booking, status)} className="rounded-lg border border-white/10 px-3 py-1.5 text-[10px] uppercase tracking-wider text-white/55 transition hover:border-gold/50 hover:text-gold disabled:opacity-25">
+                    <button key={status} disabled={booking.status === status || ["cancelled", "no_show"].includes(booking.status)} onClick={() => quickStatus(booking, status)} className="rounded-lg border border-white/10 px-3 py-1.5 text-[15px] uppercase tracking-wider text-white/55 transition hover:border-gold/50 hover:text-gold disabled:opacity-25">
                       {status}
                     </button>
                   ))}
@@ -85,7 +85,7 @@ function StaffBookings() {
     <div className="space-y-6">
       <div className="flex flex-wrap gap-3">
         <input className="dash-input max-w-md" placeholder="Search bookings" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <button onClick={() => setCreating(true)} className="gold-button !px-5 !py-2 !text-[10px]"><Plus size={13} /> Instant booking</button>
+        <button onClick={() => setCreating(true)} className="gold-button !px-5 !py-2 !text-[15px]"><Plus size={13} /> Instant booking</button>
       </div>
       <div className="dash-card">
         {loading ? <Loading /> : error ? <p className="text-sm text-red-300">{error}</p> : <BookingTable bookings={filtered} refresh={refresh} />}
@@ -105,7 +105,7 @@ function StaffTables() {
         const occupied = bookings.some((b) => b.status === "occupied");
         return (
           <div key={n} className="dash-card">
-            <div className="flex justify-between"><h3 className="font-display text-2xl text-[#f7f1e2]">Table {n}</h3><StatusBadge status={occupied ? "occupied" : bookings.length ? "confirmed" : "available"} /></div>
+            <div className="flex justify-between"><h3 className="font-display text-2xl text-pearl">Table {n}</h3><StatusBadge status={occupied ? "occupied" : bookings.length ? "confirmed" : "available"} /></div>
             <div className="mt-5 space-y-2">
               {bookings.length === 0 && <p className="text-xs text-white/30">No bookings today.</p>}
               {bookings.map((b) => <div key={b.id} className="rounded-lg border border-white/[0.07] p-3 text-xs"><p className="font-mono text-gold">{b.booking_ref}</p><p className="mt-1 text-white/55">{formatDisplayTime(b.arrival_time)} – {formatDisplayTime(b.exit_time)}</p></div>)}
@@ -133,12 +133,12 @@ function AvailabilityChecker() {
       <input type="date" className="dash-input w-auto" value={date} onChange={(e) => setDate(e.target.value)} />
       <input type="time" className="dash-input w-auto" value={time} onChange={(e) => setTime(e.target.value)} />
       <select className="dash-input w-auto" value={duration} onChange={(e) => setDuration(Number(e.target.value))}>{[90, 120, 150, 180].map((d) => <option key={d}>{d}</option>)}</select>
-      <button onClick={check} className="ghost-button !px-4 !py-2 !text-[10px]">Check availability</button>
-      {result && <span className="text-[11px] text-gold">{result}</span>}
+      <button onClick={check} className="ghost-button !px-4 !py-2 !text-[15px]">Check availability</button>
+      {result && <span className="text-[15px] text-gold">{result}</span>}
     </div>
   );
 }
 
 function Stat({ icon: Icon, label, value }: { icon: React.ComponentType<{ size?: number }>; label: string; value: string | number }) {
-  return <div className="dash-card flex items-center gap-4"><div className="flex h-10 w-10 items-center justify-center rounded-lg border border-gold/25 bg-gold/[0.07] text-gold"><Icon size={18} /></div><div><p className="text-[10px] uppercase tracking-wider text-white/40">{label}</p><p className="mt-1 font-display text-3xl text-[#f7f1e2]">{value}</p></div></div>;
+  return <div className="dash-card flex items-center gap-4"><div className="flex h-10 w-10 items-center justify-center rounded-lg border border-gold/25 bg-gold/[0.07] text-gold"><Icon size={18} /></div><div><p className="text-[15px] uppercase tracking-wider text-white/40">{label}</p><p className="mt-1 font-display text-3xl text-pearl">{value}</p></div></div>;
 }

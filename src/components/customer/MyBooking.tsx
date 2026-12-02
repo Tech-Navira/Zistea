@@ -54,7 +54,7 @@ export function MyBooking() {
     <div className="container-x pb-28 pt-32 sm:pt-40">
       <div className="mx-auto max-w-3xl text-center">
         <p className="eyebrow">My Booking</p>
-        <h1 className="display-title mt-5 text-[#f7f1e2]">Find your <span className="gold-text italic">reservation.</span></h1>
+        <h1 className="display-title mt-5 text-pearl">Find your <span className="gold-text italic">reservation.</span></h1>
         <p className="mt-5 text-sm text-white/45">Enter the Booking ID from your confirmation and the mobile number used at the time of booking.</p>
       </div>
 
@@ -81,7 +81,7 @@ export function MyBooking() {
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="glass-card mx-auto mt-8 max-w-3xl overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.07] p-6 sm:p-8">
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-white/40">Booking ID</p>
+              <p className="text-[15px] uppercase tracking-[0.2em] text-white/40">Booking ID</p>
               <p className="mt-1 font-display text-3xl tracking-[0.08em] text-gold">{booking.booking_ref}</p>
             </div>
             <StatusPill status={booking.status} />
@@ -133,7 +133,7 @@ function Detail({ icon: Icon, label, value }: { icon?: React.ComponentType<{ siz
     <div className="flex gap-3">
       {Icon && <Icon size={16} className="mt-0.5 shrink-0 text-gold/60" />}
       <div>
-        <p className="text-[10px] uppercase tracking-[0.16em] text-white/35">{label}</p>
+        <p className="text-[15px] uppercase tracking-[0.16em] text-white/35">{label}</p>
         <p className="mt-1 text-sm capitalize text-white/80">{value}</p>
       </div>
     </div>
