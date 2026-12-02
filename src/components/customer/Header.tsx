@@ -60,10 +60,10 @@ export function Header() {
     >
       <div className="container-x flex h-[68px] items-center justify-between sm:h-[76px]">
         <Link href="/" className="group flex items-baseline gap-2.5" aria-label="ZISTEA — home">
-          <span className="font-display text-2xl tracking-[0.28em] text-pearl transition-colors duration-300 group-hover:text-gold sm:text-3xl">
+          <span className="font-display text-[22px] tracking-[0.28em] text-pearl transition-colors duration-300 group-hover:text-gold sm:text-[26px]">
             ZISTEA
           </span>
-          <span className="hidden text-[12px] uppercase tracking-[0.3em] text-gold/80 sm:inline">
+          <span className="hidden text-[10px] uppercase tracking-[0.3em] text-gold/80 sm:inline">
             Taste Beyond Time
           </span>
         </Link>
@@ -73,7 +73,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="relative text-[15px] uppercase tracking-[0.16em] text-white/75 transition-colors duration-300 hover:text-gold after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-300 hover:after:w-full"
+              className="relative text-[13px] uppercase tracking-[0.18em] text-white/75 transition-colors duration-300 hover:text-gold after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-all after:duration-300 hover:after:w-full"
             >
               {link.label}
             </Link>
@@ -83,13 +83,13 @@ export function Header() {
         <div className="hidden items-center gap-6 lg:flex">
           <Link
             href="/my-booking"
-            className="text-[15px] uppercase tracking-[0.16em] text-white/70 transition-colors hover:text-gold"
+            className="text-[13px] uppercase tracking-[0.18em] text-white/70 transition-colors hover:text-gold"
           >
             My Booking
           </Link>
           <Link
             href="/reserve"
-            className="rounded-full border border-gold/70 px-7 py-2.5 text-[15px] font-semibold uppercase tracking-[0.16em] text-gold transition-all duration-300 hover:bg-gold hover:text-ink"
+            className="rounded-full border border-gold/70 px-6 py-2.5 text-[13px] font-semibold uppercase tracking-[0.18em] text-gold transition-all duration-300 hover:bg-gold hover:text-ink"
           >
             Reserve Your Table
           </Link>
