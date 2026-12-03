@@ -257,6 +257,22 @@ export function AdminCatalogView() {
     setNotice(`${cat.name} ${next ? "enabled" : "disabled"}.`);
   }
 
+  async function handleDeleteCategory(cat: Category) {
+    setError("");
+    setNotice("");
+    const res = await fetch(`/api/catalog?type=category&id=${encodeURIComponent(cat.id)}`, {
+      method: "DELETE",
+    });
+    const json = await res.json();
+    if (!json.ok) {
+      setError(json.error);
+      return;
+    }
+    setCategories((prev) => prev.filter((c) => c.id !== cat.id));
+    setItems((prev) => prev.filter((item) => item.category_id !== cat.id));
+    setNotice(`Deleted category "${cat.name}".`);
+  }
+
   async function handleCreateCoupon(e: React.FormEvent) {
     e.preventDefault();
     setError("");
@@ -657,17 +673,27 @@ export function AdminCatalogView() {
                     <p className="font-medium text-pearl">{c.name}</p>
                     <p className="text-xs text-white/40">/{c.slug}</p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleToggleCategory(c)}
-                    className={`rounded-full px-3 py-1 text-xs font-medium ${
-                      active
-                        ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
-                        : "bg-red-500/15 text-red-300 border border-red-500/30"
-                    }`}
-                  >
-                    {active ? "Active" : "Hidden"}
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleCategory(c)}
+                      className={`rounded-full px-3 py-1 text-xs font-medium ${
+                        active
+                          ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                          : "bg-red-500/15 text-red-300 border border-red-500/30"
+                      }`}
+                    >
+                      {active ? "Active" : "Hidden"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteCategory(c)}
+                      title="Delete category"
+                      className="rounded p-1.5 text-white/40 hover:bg-red-500/15 hover:text-red-300"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
                 </div>
               );
             })}

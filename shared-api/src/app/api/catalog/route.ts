@@ -5,6 +5,7 @@ import {
   createCategory,
   createCoupon,
   createMenuItem,
+  deleteCategory,
   deleteMenuItem,
   getAdminCatalog,
   toggleCategory,
@@ -115,8 +116,14 @@ export async function DELETE(request: Request) {
   const guard = await requireRole(["owner", "admin"]);
   if ("response" in guard) return guard.response;
   try {
-    const id = new URL(request.url).searchParams.get("id");
-    if (!id) return fail("Missing item id.");
+    const url = new URL(request.url);
+    const id = url.searchParams.get("id");
+    const type = url.searchParams.get("type") ?? "item";
+    if (!id) return fail("Missing id.");
+    if (type === "category") {
+      deleteCategory(id, guard.user);
+      return ok({ deleted: true });
+    }
     deleteMenuItem(id, guard.user);
     return ok({ deleted: true });
   } catch (error) {

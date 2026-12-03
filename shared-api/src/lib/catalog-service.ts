@@ -239,6 +239,16 @@ export function toggleCategory(id: string, isActive: boolean, actor: SessionUser
   });
 }
 
+export function deleteCategory(id: string, actor: SessionUser): void {
+  transaction((db) => {
+    const row = db.prepare("SELECT id, name FROM menu_categories WHERE id = ?").get(id) as { id: string; name: string } | undefined;
+    if (!row) throw new Error("Category not found.");
+    db.prepare("DELETE FROM menu_items WHERE category_id = ?").run(id);
+    db.prepare("DELETE FROM menu_categories WHERE id = ?").run(id);
+    logActivity("catalog.category_deleted", "menu_categories", actor, id, { name: row.name });
+  });
+}
+
 export function createCoupon(
   input: { code: string; discountPercent: number; maxDiscount: number; minOrder: number },
   actor: SessionUser,
