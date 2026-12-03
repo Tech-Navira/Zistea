@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+data/*.db
+data/*.db-*
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.vscode/
+tsconfig.tsbuildinfo
+.vercel/
+
+.vercel
+.env*
