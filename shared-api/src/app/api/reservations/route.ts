@@ -2,6 +2,7 @@ import { z } from "zod";
 import { fail, ok, parseJson } from "@/lib/api";
 import { createReservation, listReservations, runSchedulerTick } from "@/lib/reservation-service";
 import { currentUser, hasRole, logActivity } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 const createSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a valid date."),
@@ -16,9 +17,16 @@ const createSchema = z.object({
 
 export async function POST(request: Request) {
   try {
-    const body = await parseJson(request, createSchema);
     const user = await currentUser();
-    const source = hasRole(user, ["owner", "admin", "staff"]) ? "staff" : "online";
+    const isStaff = hasRole(user, ["owner", "admin", "staff"]);
+    if (!isStaff) {
+      const rate = checkRateLimit(request, "reservations:create", 10, 60_000);
+      if (rate.limited) {
+        return fail(`Too many booking requests. Try again in ${rate.retryAfterSeconds}s.`, 429);
+      }
+    }
+    const body = await parseJson(request, createSchema);
+    const source = isStaff ? "staff" : "online";
     const result = await createReservation({ ...body, source });
     return ok(result, 201);
   } catch (error) {

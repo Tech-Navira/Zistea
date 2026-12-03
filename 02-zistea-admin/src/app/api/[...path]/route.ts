@@ -21,6 +21,9 @@ async function proxy(
   headers.delete("content-length");
   headers.delete("connection");
   headers.delete("accept-encoding");
+  // Prevent client-supplied forwarding headers from spoofing upstream rate limits
+  headers.delete("x-forwarded-for");
+  headers.delete("x-real-ip");
 
   const init: RequestInit = {
     method: request.method,

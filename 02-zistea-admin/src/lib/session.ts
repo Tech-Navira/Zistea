@@ -13,7 +13,12 @@ export const SESSION_COOKIE = "zistea_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 12;
 
 function secret(): string {
-  return process.env.ZISTEA_SESSION_SECRET ?? "zistea-local-dev-secret-change-me";
+  const configured = process.env.ZISTEA_SESSION_SECRET;
+  if (configured) return configured;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("ZISTEA_SESSION_SECRET must be configured in production.");
+  }
+  return "zistea-local-dev-secret-change-me";
 }
 
 function sign(payload: string): string {

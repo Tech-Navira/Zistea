@@ -11,7 +11,12 @@ export const SESSION_COOKIE = "zistea_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 12;
 
 function secret(): string {
-  return process.env.ZISTEA_SESSION_SECRET ?? "zistea-local-dev-secret-change-me";
+  const configured = process.env.ZISTEA_SESSION_SECRET;
+  if (configured) return configured;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("ZISTEA_SESSION_SECRET must be configured in production.");
+  }
+  return "zistea-local-dev-secret-change-me";
 }
 
 function sign(payload: string): string {
@@ -87,9 +92,13 @@ export function hasRole(user: SessionUser | null, roles: Role[]): boolean {
  * with ZISTEA_ADMIN_PASSWORD on the API; "technavira" is the default.
  */
 export function verifyPortalPassword(candidate: string): boolean {
+  const configured = process.env.ZISTEA_ADMIN_PASSWORD;
+  if (!configured && process.env.NODE_ENV === "production") {
+    throw new Error("ZISTEA_ADMIN_PASSWORD must be configured in production.");
+  }
   const expected = crypto
     .createHash("sha256")
-    .update(process.env.ZISTEA_ADMIN_PASSWORD ?? "technavira")
+    .update(configured ?? "technavira")
     .digest();
   const supplied = crypto.createHash("sha256").update(candidate).digest();
   return crypto.timingSafeEqual(expected, supplied);

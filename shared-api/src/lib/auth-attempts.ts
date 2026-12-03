@@ -27,10 +27,16 @@ export type GateState = {
   remainingSeconds: number;
 };
 
-/** Identifies the caller behind a proxy/CDN. */
+/** Identifies the caller only from trusted proxy headers when enabled. */
 export function clientKey(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  return forwarded?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "local";
+  if (process.env.VERCEL === "1" || process.env.ZISTEA_TRUST_PROXY === "1") {
+    const realIp = request.headers.get("x-real-ip")?.trim();
+    if (realIp) return realIp;
+    const forwarded = request.headers.get("x-forwarded-for");
+    const first = forwarded?.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  return "local";
 }
 
 export function authGate(db: DatabaseSync, key: string, now = Date.now()): GateState {

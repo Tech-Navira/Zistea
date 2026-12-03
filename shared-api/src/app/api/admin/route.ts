@@ -53,11 +53,32 @@ export async function GET(request: Request) {
   }
 }
 
+const settingsPatchSchema = z.object({
+  businessName: z.string().min(1).max(80),
+  tagline: z.string().min(1).max(120),
+  whatsapp: z.string().min(8).max(20),
+  upiId: z.string().min(3).max(80),
+  openingTime: z.string().regex(/^\d{2}:\d{2}$/),
+  closingTime: z.string().regex(/^\d{2}:\d{2}$/),
+  activeTables: z.coerce.number().int().min(1).max(50),
+  advanceBookingDays: z.coerce.number().int().min(1).max(90),
+  onlineCutoffMinutes: z.coerce.number().int().min(0).max(720),
+  baseDuration: z.coerce.number().int().min(30).max(480),
+  basePrice: z.coerce.number().nonnegative().max(100000),
+  incrementMinutes: z.coerce.number().int().min(15).max(240),
+  incrementPrice: z.coerce.number().nonnegative().max(100000),
+  gracePeriodMinutes: z.coerce.number().int().min(0).max(120),
+  reminderMinutesBeforeExit: z.coerce.number().int().min(0).max(120),
+  cancellationRefundHours: z.coerce.number().int().min(0).max(168),
+  currency: z.string().min(3).max(6),
+  demoMode: z.boolean(),
+}).partial().strict();
+
 export async function PUT(request: Request) {
   const guard = await requireRole(["owner"]);
   if ("response" in guard) return guard.response;
   try {
-    const patch = await parseJson(request, z.record(z.string(), z.unknown())) as Partial<Settings>;
+    const patch = await parseJson(request, settingsPatchSchema) as Partial<Settings>;
     const updated = saveSettings(patch);
     logActivity("settings.updated", "settings", guard.user, undefined, patch);
     return ok(updated);

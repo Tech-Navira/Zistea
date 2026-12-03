@@ -3,13 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, CalendarDays, ReceiptText, Users, Bell, ScrollText, Settings2, LogOut, Menu, X, Crown, HardHat, Table2, Wallet } from "lucide-react";
+import { LayoutDashboard, CalendarDays, ReceiptText, Users, Bell, ScrollText, Settings2, LogOut, Menu, X, Crown, HardHat, Table2, Wallet, UtensilsCrossed, ShoppingBag } from "lucide-react";
 import type { SessionUser } from "@/lib/types";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 const adminNav = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { href: "/admin/orders", label: "Live Orders", icon: ShoppingBag },
+  { href: "/admin/catalog", label: "Menu Catalog", icon: UtensilsCrossed },
   { href: "/admin/bookings", label: "Reservations", icon: CalendarDays },
   { href: "/admin/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/admin/tables", label: "Tables", icon: Table2 },

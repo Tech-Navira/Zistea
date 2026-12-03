@@ -13,6 +13,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import type { Settings } from "./types";
 import { addDays, addMinutes, businessDate, nowBusiness } from "./time";
+import { seedZisteaMenu } from "./menu-seed";
 
 const defaultDbPath = process.env.VERCEL
   ? "/tmp/zistea.db"
@@ -198,6 +199,58 @@ function createSchema(db: DatabaseSync): void {
       details TEXT,
       created_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS menu_categories (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      slug TEXT NOT NULL UNIQUE,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      is_active INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS menu_items (
+      id TEXT PRIMARY KEY,
+      category_id TEXT NOT NULL REFERENCES menu_categories(id),
+      name TEXT NOT NULL,
+      price REAL NOT NULL,
+      description TEXT,
+      image_url TEXT,
+      is_veg INTEGER NOT NULL DEFAULT 1,
+      is_available INTEGER NOT NULL DEFAULT 1,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS menu_coupons (
+      id TEXT PRIMARY KEY,
+      code TEXT NOT NULL UNIQUE,
+      discount_percent REAL NOT NULL,
+      max_discount REAL NOT NULL DEFAULT 100,
+      min_order REAL NOT NULL DEFAULT 0,
+      is_active INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS cafe_orders (
+      id TEXT PRIMARY KEY,
+      order_ref TEXT NOT NULL UNIQUE,
+      table_id TEXT NOT NULL,
+      table_label TEXT NOT NULL,
+      customer_name TEXT,
+      customer_mobile TEXT,
+      items_json TEXT NOT NULL,
+      subtotal REAL NOT NULL,
+      discount REAL NOT NULL DEFAULT 0,
+      total REAL NOT NULL,
+      coupon_code TEXT,
+      status TEXT NOT NULL DEFAULT 'pending',
+      notes TEXT,
+      billing_ref TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
   `);
 }
 
@@ -292,6 +345,8 @@ function seed(db: DatabaseSync): void {
   if (resCount === 0 && process.env.ZISTEA_DEMO_DATA !== "false") {
     seedDemoReservations(db);
   }
+
+  seedZisteaMenu(db);
 }
 
 function seedDemoReservations(db: DatabaseSync): void {
