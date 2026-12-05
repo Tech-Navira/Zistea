@@ -13,7 +13,12 @@ export function LoginForm({ mode }: { mode: "admin" | "staff" }) {
   const [lockedUntil, setLockedUntil] = useState<number | null>(null);
   const [seconds, setSeconds] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
   const locked = lockedUntil !== null && seconds > 0;
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   useEffect(() => {
     if (lockedUntil === null) return;
@@ -31,9 +36,9 @@ export function LoginForm({ mode }: { mode: "admin" | "staff" }) {
     return () => clearInterval(timer);
   }, [lockedUntil]);
 
-  async function submit(event: React.FormEvent) {
-    event.preventDefault();
-    if (locked || busy) return;
+  async function submit(event?: React.SyntheticEvent) {
+    event?.preventDefault();
+    if (!hydrated || locked || busy) return;
     setBusy(true);
     setError("");
     try {
@@ -101,8 +106,13 @@ export function LoginForm({ mode }: { mode: "admin" | "staff" }) {
                 After two incorrect attempts, access is paused for one minute.
               </p>
             </div>
-            <button className="gold-button w-full" disabled={busy || locked}>
-              {locked ? `Try again in ${seconds}s` : busy ? "Signing in…" : "Sign in"}
+            <button
+              type="button"
+              onClick={() => void submit()}
+              className="gold-button w-full"
+              disabled={!hydrated || busy || locked}
+            >
+              {!hydrated ? "Loading…" : locked ? `Try again in ${seconds}s` : busy ? "Signing in…" : "Sign in"}
             </button>
           </form>
         </div>

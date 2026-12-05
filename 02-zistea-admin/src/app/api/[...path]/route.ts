@@ -7,7 +7,7 @@ import { NextRequest, NextResponse } from "next/server";
  * session cookie to the API and forwards Set-Cookie (login/logout) back so the
  * httpOnly session lives on the admin portal's own domain.
  */
-const API_URL = (process.env.ZISTEA_API_URL ?? "http://localhost:4000").replace(/\/$/, "");
+const API_URL = (process.env.ZISTEA_API_URL ?? "http://127.0.0.1:4000").replace(/\/$/, "");
 
 async function proxy(
   request: NextRequest,
@@ -16,14 +16,11 @@ async function proxy(
   const { path } = await params;
   const target = `${API_URL}/api/${path.map(encodeURIComponent).join("/")}${request.nextUrl.search}`;
 
-  const headers = new Headers(request.headers);
-  headers.delete("host");
-  headers.delete("content-length");
-  headers.delete("connection");
-  headers.delete("accept-encoding");
-  // Prevent client-supplied forwarding headers from spoofing upstream rate limits
-  headers.delete("x-forwarded-for");
-  headers.delete("x-real-ip");
+  const headers = new Headers();
+  for (const key of ["content-type", "cookie", "accept", "x-billing-key"]) {
+    const val = request.headers.get(key);
+    if (val) headers.set(key, val);
+  }
 
   const init: RequestInit = {
     method: request.method,
@@ -38,7 +35,8 @@ async function proxy(
   let upstream: Response;
   try {
     upstream = await fetch(target, init);
-  } catch {
+  } catch (err) {
+    console.error("Admin proxy error:", target, err);
     return NextResponse.json(
       { ok: false, error: "Reservation service is temporarily unavailable." },
       { status: 503 },
